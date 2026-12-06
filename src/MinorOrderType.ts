@@ -1,0 +1,6 @@
+export enum MinorOrderType {
+  OSTIARIUS = "OSTIARIUS",
+  LECTOR = "LECTOR",
+  EXORCISTA = "EXORCISTA",
+  ACOLYTHUS = "ACOLYTHUS",
+}

@@ -1,0 +1,5 @@
+export enum SacredOrderType {
+  SUBDIACONUS = "SUBDIACONUS",
+  DIACONUS = "DIACONUS",
+  PRESBYTER = "PRESBYTER",
+}
