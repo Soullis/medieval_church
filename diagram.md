@@ -1,17 +1,14 @@
 ```mermaid
 classDiagram
     %% ==========================================
-    %% ENTIDADE CENTRAL (Context & Bridge)
+    %% ENTIDADE CENTRAL
     %% ==========================================
     class Clericus {
-        +String name
-        +StatusVitae statusVitae
-        +SacramentalGrade sacramentalGrade
-        +Officium officium
-        +liveDailyRule() void
-        +ordainNext() void
-        +performOffice() void
-        +getIdentitySummary() String
+        +name: String
+        +liveDailyRule(): void
+        +ordainNext(): void
+        +performOffice(): void
+        +getIdentitySummary(): String
     }
 
     %% ==========================================
@@ -58,202 +55,184 @@ classDiagram
     }
 
     %% ==========================================
-    %% 1. STRATEGY: Way of Life (Status Vitae)
+    %% Way of Life (Status Vitae)
     %% ==========================================
     class StatusVitae {
         <<interface>>
-        +observeRule(Clericus holder) void
-        +getAffiliation() String
+        +observeRule(holder: Clericus): void
+        +getAffiliation(): String
     }
     class VitaSaecularis {
-        +String residence
-        +observeRule(Clericus holder) void
-        +getAffiliation() String
+        +residence: String
+        +observeRule(holder: Clericus): void
+        +getAffiliation(): String
     }
     class VitaRegularis {
-        +RegulaType rule
-        +OrdoReligiosus order
-        +observeRule(Clericus holder) void
-        +getAffiliation() String
+        +observeRule(holder: Clericus): void
+        +getAffiliation(): String
     }
 
     %% ==========================================
-    %% 2. ABSTRACT FACTORY: Religious Orders
+    %% Religious Orders
     %% ==========================================
     class OrdoReligiosus {
-        +String name
-        +OrderFactory factory
-        +VitaRegularis[] members
-        +professMember(Clericus candidate) void
-        +foundHouse(String houseName, OfficiumTitle headTitle) MonasticOffice
+        +name: String
+        +professMember(candidate: Clericus): void
+        +foundHouse(houseName: String, headTitle: OfficiumTitle): MonasticOffice
     }
     class OrderFactory {
         <<interface>>
-        +createVitaRegularis(OrdoReligiosus order) VitaRegularis
-        +createMonasticOffice(OfficiumTitle title, String houseName) MonasticOffice
-        +createAuthority() MonasticAuthority
+        +createVitaRegularis(order: OrdoReligiosus): VitaRegularis
+        +createMonasticOffice(title: OfficiumTitle, houseName: String): MonasticOffice
+        +createAuthority(): MonasticAuthority
     }
     class BenedictineFactory {
-        +createVitaRegularis(OrdoReligiosus order) VitaRegularis
-        +createMonasticOffice(OfficiumTitle title, String houseName) MonasticOffice
-        +createAuthority() MonasticAuthority
+        +createVitaRegularis(order: OrdoReligiosus): VitaRegularis
+        +createMonasticOffice(title: OfficiumTitle, houseName: String): MonasticOffice
+        +createAuthority(): MonasticAuthority
     }
     class CistercianFactory {
-        +createVitaRegularis(OrdoReligiosus order) VitaRegularis
-        +createMonasticOffice(OfficiumTitle title, String houseName) MonasticOffice
-        +createAuthority() MonasticAuthority
+        +createVitaRegularis(order: OrdoReligiosus): VitaRegularis
+        +createMonasticOffice(title: OfficiumTitle, houseName: String): MonasticOffice
+        +createAuthority(): MonasticAuthority
     }
     class AugustinianFactory {
-        +createVitaRegularis(OrdoReligiosus order) VitaRegularis
-        +createMonasticOffice(OfficiumTitle title, String houseName) MonasticOffice
-        +createAuthority() MonasticAuthority
+        +createVitaRegularis(order: OrdoReligiosus): VitaRegularis
+        +createMonasticOffice(title: OfficiumTitle, houseName: String): MonasticOffice
+        +createAuthority(): MonasticAuthority
     }
 
     %% ==========================================
-    %% 3. STATE: Sacramental Grade
+    %% Sacramental Grade
     %% ==========================================
     class SacramentalGrade {
         <<interface>>
-        +boolean celibacyRequired
-        +canCelebrateMass() boolean
-        +getGradeName() String
-        +ordain(Clericus holder) void
+        +celibacyRequired: boolean
+        +canCelebrateMass(): boolean
+        +getGradeName(): String
+        +ordain(holder: Clericus): void
     }
     class Tonsura {
-        +boolean celibacyRequired
-        +canCelebrateMass() boolean
-        +getGradeName() String
-        +ordain(Clericus holder) void
+        +celibacyRequired: boolean
+        +canCelebrateMass(): boolean
+        +getGradeName(): String
+        +ordain(holder: Clericus): void
     }
     class OrdoMinor {
-        +boolean celibacyRequired
-        +MinorOrderType liturgicalFunction
-        +canCelebrateMass() boolean
-        +getGradeName() String
-        +ordain(Clericus holder) void
+        +celibacyRequired: boolean
+        +canCelebrateMass(): boolean
+        +getGradeName(): String
+        +ordain(holder: Clericus): void
     }
     class OrdoSacer {
-        +boolean celibacyRequired
-        +SacredOrderType sacredGrade
-        +canCelebrateMass() boolean
-        +getGradeName() String
-        +ordain(Clericus holder) void
+        +celibacyRequired: boolean
+        +canCelebrateMass(): boolean
+        +getGradeName(): String
+        +ordain(holder: Clericus): void
     }
 
     %% ==========================================
-    %% 4. BRIDGE + COMPOSITE: Officium
+    %% Officium
     %% ==========================================
     class Officium {
         <<abstract>>
-        +OfficiumTitle title
-        +Authority authority
-        +administer(Clericus holder)* void
-        +formatActionLog(Clericus holder, String action) String
+        +administer(holder: Clericus)*: void
+        +formatActionLog(holder: Clericus, action: String): String
     }
     class MonasticOffice {
-        +String monasteryName
-        +int estatesCount
-        +manageObedientiaries() String
-        +administer(Clericus holder) void
+        +monasteryName: String
+        +estatesCount: int
+        +manageObedientiaries(): String
+        +administer(holder: Clericus): void
     }
     class CapitularOffice {
-        +String cathedralName
-        +int prebendMarks
-        +governChoirAndSchool() String
-        +administer(Clericus holder) void
+        +cathedralName: String
+        +prebendMarks: int
+        +governChoirAndSchool(): String
+        +administer(holder: Clericus): void
     }
     class ParochialOffice {
-        +String parishName
-        +int glebeAcres
-        +int titheSheaves
-        +performCuraAnimarum(Clericus holder) boolean
-        +administer(Clericus holder) void
+        +parishName: String
+        +glebeAcres: int
+        +titheSheaves: int
+        +performCuraAnimarum(holder: Clericus): boolean
+        +administer(holder: Clericus): void
     }
     class DiocesanOffice {
-        +String territoryName
-        +Officium[] subordinates
-        +addSubordinate(Officium office) void
-        +conductVisitation(Clericus holder) String
-        +administer(Clericus holder) void
+        +territoryName: String
+        +addSubordinate(office: Officium): void
+        +conductVisitation(holder: Clericus): String
+        +administer(holder: Clericus): void
     }
 
     %% ==========================================
-    %% 5. CHAIN OF RESPONSIBILITY: Authority
+    %% Authority
     %% ==========================================
     class Authority {
         <<abstract>>
-        +String jurisdictionName
-        +Authority superior
-        +handleCase(Clericus actor, String caseType)* void
-        +escalate(Clericus actor, String caseType) void
+        +jurisdictionName: String
+        +handleCase(actor: Clericus, caseType: String)*: void
+        +escalate(actor: Clericus, caseType: String): void
     }
     class ArchidiaconalAuthority {
-        +int synodalFeePence
-        +handleCase(Clericus actor, String caseType) void
+        +synodalFeePence: int
+        +handleCase(actor: Clericus, caseType: String): void
     }
     class MonasticAuthority {
-        +boolean exemptFromBishop
-        +handleCase(Clericus actor, String caseType) void
+        +exemptFromBishop: boolean
+        +handleCase(actor: Clericus, caseType: String): void
     }
     class EpiscopalAuthority {
-        +String dioceseName
-        +handleCase(Clericus actor, String caseType) void
+        +dioceseName: String
+        +handleCase(actor: Clericus, caseType: String): void
     }
     class RoyalAuthority {
-        +String crownRealm
-        +handleCase(Clericus actor, String caseType) void
+        +crownRealm: String
+        +handleCase(actor: Clericus, caseType: String): void
     }
     class PapalAuthority {
-        +String curiaLocation
-        +handleCase(Clericus actor, String caseType) void
+        +curiaLocation: String
+        +handleCase(actor: Clericus, caseType: String): void
     }
 
     %% ==========================================
     %% RELACIONAMENTOS UML
     %% ==========================================
-    %% Agregações e Pontes a partir de Clericus
-    Clericus o-- StatusVitae : Strategy
-    Clericus o-- SacramentalGrade : State
-    Clericus o-- Officium : Bridge
+    Clericus o--> "1" StatusVitae : statusVitae
+    Clericus o--> "1" SacramentalGrade : sacramentalGrade
+    Clericus o--> "1" Officium : officium
 
-    %% Implementações de StatusVitae e Setor de Ordens
     StatusVitae <|.. VitaSaecularis
     StatusVitae <|.. VitaRegularis
-    VitaRegularis --> RegulaType : uses
-    OrdoReligiosus o-- VitaRegularis : members (0..*)
-    VitaRegularis --> OrdoReligiosus : belongsTo
-    OrdoReligiosus --> OrderFactory : uses
+    VitaRegularis --> "1" RegulaType : rule
+    OrdoReligiosus "1 order" o-- "0..* members" VitaRegularis
+    OrdoReligiosus --> "1" OrderFactory : factory
 
     OrderFactory <|.. BenedictineFactory
     OrderFactory <|.. CistercianFactory
     OrderFactory <|.. AugustinianFactory
-    OrderFactory ..> VitaRegularis : creates
-    OrderFactory ..> MonasticOffice : creates
-    OrderFactory ..> MonasticAuthority : creates
+    OrderFactory ..> VitaRegularis
+    OrderFactory ..> MonasticOffice
+    OrderFactory ..> MonasticAuthority
 
-    %% Implementações de SacramentalGrade
     SacramentalGrade <|.. Tonsura
     SacramentalGrade <|.. OrdoMinor
     SacramentalGrade <|.. OrdoSacer
-    OrdoMinor --> MinorOrderType : uses
-    OrdoSacer --> SacredOrderType : uses
+    OrdoMinor --> "1" MinorOrderType : liturgicalFunction
+    OrdoSacer --> "1" SacredOrderType : sacredGrade
 
-    %% Heranças, Composite e Enums de Officium
-    Officium --> OfficiumTitle : uses
+    Officium --> "1" OfficiumTitle : title
     Officium <|-- MonasticOffice
     Officium <|-- CapitularOffice
     Officium <|-- ParochialOffice
     Officium <|-- DiocesanOffice
-    DiocesanOffice o-- Officium : Composite (subordinates)
+    DiocesanOffice o--> "*" Officium : subordinates
 
-    %% Conexão Officium -> Authority e Cadeia de Autoridade
-    Officium --> Authority : answersTo
+    Officium --> "1" Authority : authority
     Authority <|-- ArchidiaconalAuthority
     Authority <|-- MonasticAuthority
     Authority <|-- EpiscopalAuthority
     Authority <|-- RoyalAuthority
     Authority <|-- PapalAuthority
-    Authority --> Authority : superior (Chain)
-
-    %% Dependências de Execução e Log (Inspects
-```
+    Authority --> "0..1" Authority : superior
+```[cite: 35, 45, 56, 63, 81, 86, 101, 528, 592, 598, 613]

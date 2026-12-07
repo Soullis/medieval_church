@@ -68,4 +68,4 @@ aelred.officium = ruralDeanery;
 aelred.performOffice();
 
 monasticAuthority.handleCase(aelred, "external canonical dispute");
-episcopal.handleCase(aelred, "Advowson and feudal temporalities");
+episcopal.handleCase(aelred, "Advowson   feudal temporalities");
