@@ -20,7 +20,7 @@ const archidiaconal = new ArchidiaconalAuthority(12, episcopal);
 
 const cistercian = new OrdoReligiosus(
   "Ordo Cisterciensis",
-  new CistercianFactory(),
+  new CistercianFactory(), // fábrica abstrata
 );
 
 const aelred = new Clericus(
@@ -29,9 +29,9 @@ const aelred = new Clericus(
   new Tonsura(),
 );
 
-cistercian.professMember(aelred);
+cistercian.professMember(aelred); // estratégia 
 for (let step = 0; step < 10; step += 1) {
-  aelred.ordainNext();
+  aelred.ordainNext(); // estados
 }
 
 const rievaulx = cistercian.foundHouse("Rievaulx", OfficiumTitle.ABBAS);
@@ -40,7 +40,7 @@ monasticAuthority.superior = papal;
 aelred.officium = rievaulx;
 
 aelred.liveDailyRule();
-aelred.performOffice();
+aelred.performOffice(); // ponte
 
 const parish = new ParochialOffice(
   OfficiumTitle.RECTOR,
@@ -63,9 +63,9 @@ const ruralDeanery = new DiocesanOffice(
   archidiaconal,
 );
 ruralDeanery.addSubordinate(parish);
-ruralDeanery.addSubordinate(cathedral);
+ruralDeanery.addSubordinate(cathedral); // composição
 aelred.officium = ruralDeanery;
-aelred.performOffice();
+aelred.performOffice(); // ponte
 
 monasticAuthority.handleCase(aelred, "external canonical dispute");
-episcopal.handleCase(aelred, "Advowson   feudal temporalities");
+episcopal.handleCase(aelred, "Advowson   feudal temporalities"); // cadeia de responsabilidades
